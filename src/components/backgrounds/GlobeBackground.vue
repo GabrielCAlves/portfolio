@@ -183,7 +183,7 @@ const initThree = () => {
         g = Math.min(Math.max(g, 0), 1);
         b = Math.min(Math.max(b, 0), 1);
         
-        const brilho = 0.8 + Math.random() * 0.25;
+        const brilho = 0.25 + Math.random() * 0.15;
         
         return new THREE.Color(r * brilho, g * brilho, b * brilho);
       }

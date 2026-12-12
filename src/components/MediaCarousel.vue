@@ -20,6 +20,8 @@
             :src="item" 
             :alt="`Media ${index + 1}`"
             class="media-element"
+            loading="lazy"
+            decoding="async"
           />
           
           <div v-else-if="isEmbed(item)" class="embed-wrapper">

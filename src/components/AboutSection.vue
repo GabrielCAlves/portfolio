@@ -1835,6 +1835,7 @@ onUnmounted(() => {
   gap: 1.5rem;
   max-width: 1200px;
   margin: 0 auto 3rem auto;
+  align-items: start;
 }
 
 .skill-card {
@@ -1845,8 +1846,8 @@ onUnmounted(() => {
   border: 1px solid;
   border-image: linear-gradient(135deg, red 20%, #05f 100%) 1;
   transition: all 0.3s ease;
-  /* width: fit-content;
-  justify-self: center; */
+  overflow: hidden;
+  width: 100%;
 }
 
 .sub-skills-group {
@@ -1858,13 +1859,12 @@ onUnmounted(() => {
 .sub-skill-section {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   padding-bottom: 20px;
   margin-bottom: 20px;
   border-bottom: 1px solid rgba(204, 0, 0, 1);
-  /* width: 21%;
-  margin-left: 10px;
-  margin-right: 10px; */
+  gap: 0.8rem;
 }
 
 .skill-card:hover {
@@ -1926,6 +1926,7 @@ onUnmounted(() => {
   /* display: grid;
   grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); */
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   align-self: center;
   justify-content: center;
@@ -1943,7 +1944,6 @@ onUnmounted(() => {
   border-radius: 8px;
   transition: all 0.3s ease;
   text-align: center;
-  min-height: 85px;
   max-width: fit-content;
   min-width: 100px;
   justify-self: center;
@@ -2166,6 +2166,14 @@ onUnmounted(() => {
 
   .left-column {
     order: 1;
+    width: 60%;
+    justify-self: center;
+  }
+
+  .download-buttons {
+    flex-direction: row;
+    max-width: 100%;
+    gap: 1rem;
   }
 
   .right-column {
@@ -2180,6 +2188,11 @@ onUnmounted(() => {
   .skills-grid-container {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
+  }
+
+  .skill-card {
+    max-width: 450px;
+    margin: 0 auto;
   }
 
   .experience-section-title {
@@ -2206,7 +2219,7 @@ onUnmounted(() => {
   }
 
   .download-buttons {
-    flex-direction: row;
+    flex-direction: column;
     max-width: 100%;
     gap: 1rem;
   }
@@ -2291,6 +2304,10 @@ onUnmounted(() => {
 
   .experience-section-title {
     font-size: 1.8rem;
+  }
+
+  .download-buttons {
+    flex-direction: column;
   }
 }
 

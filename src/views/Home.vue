@@ -48,7 +48,7 @@
               class="image-3d-wrapper"
               :class="{ 'front-layer': isItemInFront(index) }"
             >
-              <img :src="image.url" :alt="image.alt" />
+              <img :src="image.url" :alt="image.alt" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
@@ -72,13 +72,13 @@
       <div class="sections-container">
         <!-- About Section -->
         <div class="section-content" :class="{ active: currentSection === 0 }">
-          <CompassFieldFlow />
+          <CompassFieldFlow v-if="currentSection === 0" />
           <AboutSection />
         </div>
 
         <!-- Personal Work -->
         <div class="section-content" :class="{ active: currentSection === 1 }">
-          <ParticleGalaxyAnimation />
+          <ParticleGalaxyAnimation v-if="currentSection === 1" />
           <!-- <PersonalWork /> -->
           <GamesSection />
         </div>
@@ -88,24 +88,24 @@
           class="section-content projects-wrapper"
           :class="{ active: currentSection === 2 }"
         >
-          <FloatingEmbers />
+          <FloatingEmbers v-if="currentSection === 2" />
 
           <ProjectsSection />
         </div>
 
         <!-- Web Section -->
         <div class="section-content" :class="{ active: currentSection === 3 }">
-          <MatrixFallingCodeAnimation />
+          <MatrixFallingCodeAnimation v-if="currentSection === 3" />
           <WebSection />
         </div>
 
         <div v-if="currentSection === 4" class="section-content active">
-          <BlackholeBackground />
+          <BlackholeBackground v-if="currentSection === 4" />
           <MobileSection />
         </div>
 
         <div v-if="currentSection === 5" class="section-content active">
-          <GlobeBackground />
+          <GlobeBackground v-if="currentSection === 5" />
           <ContactsSection />
         </div>
       </div>
@@ -575,20 +575,6 @@ onUnmounted(() => {
 
   inset: 0;
   margin: auto;
-}
-
-.center-person-3d::before {
-  content: "";
-
-  width: 100%;
-  height: 100%;
-
-  background-image: url("https://res.cloudinary.com/dimsi9muz/image/upload/v1762210369/Adobe_Express_-_file_xcviof.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  transform-origin: center center;
 }
 
 .carousel-3d-control {

@@ -49,7 +49,7 @@ const removeEmber = (id) => {
 const maintainEmberCount = () => {
   if (!isActive) return
   
-  const targetCount = 200
+  const targetCount = 80
   const currentCount = embers.value.length
   
   if (currentCount < targetCount) {
@@ -88,7 +88,7 @@ const setupVisibilityObserver = () => {
 }
 
 onMounted(() => {
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 40; i++) {
     createEmber()
   }
   

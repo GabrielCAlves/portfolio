@@ -1,3 +1,4 @@
+<!-- Raiz visual da aplicação: entrega ao roteador o espaço da página atual. -->
 <template>
   <!-- <nav>
     <router-link to="/">Home</router-link> |

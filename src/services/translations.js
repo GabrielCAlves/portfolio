@@ -705,12 +705,16 @@ const translations = {
   },
 };
 
+// Mantém um idioma compartilhado, a persistência da preferência e a tabela
+// bilíngue usada pelos componentes.
 class TranslationService {
+  // Inicializa com a preferência persistida ou com o idioma padrão.
   constructor() {
     this.currentLanguage = this.getStoredLanguage();
     this.listeners = [];
   }
 
+  // Lê a preferência salva; ambientes sem localStorage usam inglês.
   getStoredLanguage() {
     try {
       return localStorage.getItem("preferredLanguage") || "en";
@@ -719,6 +723,7 @@ class TranslationService {
     }
   }
 
+  // Atualiza o idioma, tenta persistir e notifica consumidores reativos.
   setLanguage(lang) {
     this.currentLanguage = lang;
     try {
@@ -734,10 +739,12 @@ class TranslationService {
     this.listeners.forEach((listener) => listener(lang));
   }
 
+  // Retorna o idioma mantido pela instância compartilhada.
   getLanguage() {
     return this.currentLanguage;
   }
 
+  // Registra uma notificação e devolve uma função para cancelar a inscrição.
   subscribe(listener) {
     this.listeners.push(listener);
     return () => {
@@ -745,6 +752,7 @@ class TranslationService {
     };
   }
 
+  // Procura a chave no idioma atual, usando inglês ou a própria chave como fallback.
   t(key) {
     if (!key || typeof key !== "string") return "";
 
@@ -763,7 +771,11 @@ class TranslationService {
   }
 }
 
+// Instância única para que plugins, composables e componentes compartilhem idioma.
 export const translationService = new TranslationService();
+// Altera o idioma na instância compartilhada e notifica os consumidores.
 export const setLanguage = (lang) => translationService.setLanguage(lang);
+// Retorna o idioma atualmente compartilhado pela aplicação.
 export const getLanguage = () => translationService.getLanguage();
+// Retorna a tradução da chave no idioma atual.
 export const t = (key) => translationService.t(key);

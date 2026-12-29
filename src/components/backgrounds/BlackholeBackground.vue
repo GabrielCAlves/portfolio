@@ -1,3 +1,4 @@
+<!-- Fundo Three.js da seção Mobile; a cena existe somente enquanto está montado. -->
 <template>
   <div ref="containerRef" class="blackhole-container">
   </div>
@@ -17,6 +18,7 @@ let cleanupFunctions = []
 
 let resizeObserver = null
 
+// Constrói a cena, partículas, câmera e renderer; inicia o loop de renderização.
 const initThree = () => {
   const container = containerRef.value
   if (!container) return
@@ -477,6 +479,7 @@ const initThree = () => {
     const densePosAttr = denseGeo.attributes.position;
     const intersectionPosAttr = intersectionGeo.attributes.position;
     
+    // Atualiza partículas e pulsos visuais e renderiza a cena em cada frame.
     function animate() {
         animationId = requestAnimationFrame(animate);
         time += 0.016;
@@ -556,6 +559,7 @@ const initThree = () => {
     
     animate();
     
+    // Atualiza câmera e buffers de renderização conforme o contêiner muda.
     const handleResize = () => {
       if (!container) return
       const newRect = container.getBoundingClientRect()
@@ -582,12 +586,14 @@ const initThree = () => {
   })
 }
 
+// Solicita o tratamento de resize usado pela cena quando o contêiner se ajusta.
 const updateSize = () => {
     if (!containerRef.value || !renderer || !camera) return
 
     window.dispatchEvent(new Event('resize'))
 }
 
+// Aguarda o DOM, inicializa Three.js e repete o ajuste após layout inicial.
 onMounted(async () => {
   await nextTick()
 
@@ -618,6 +624,7 @@ onMounted(async () => {
   }
 })
 
+// Cancela animação, remove listeners e libera controles/renderer da cena.
 onBeforeUnmount(() => {
   if (animationId) {
     cancelAnimationFrame(animationId)
@@ -650,6 +657,7 @@ onBeforeUnmount(() => {
   effectComposer = null
 })
 
+// Remove o listener de resize e desconecta o observador do contêiner.
 onUnmounted(() => {
     window.removeEventListener('resize', updateSize)
 

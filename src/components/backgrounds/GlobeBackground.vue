@@ -1,3 +1,4 @@
+<!-- Fundo Three.js da seção Contatos, interativo por mouse/toque e controles. -->
 <template>
   <div ref="containerRef" class="globe-container">
     <button class="toggle-controls-btn" @click="toggleControls">
@@ -68,10 +69,12 @@ const SENSIBILIDADE = 0.006
 
 const controlsVisible = ref(true)
 
+// Alterna a exibição do painel de opções do globo.
 const toggleControls = () => {
   controlsVisible.value = !controlsVisible.value
 }
 
+// Cria a cena Three.js, globo, estrelas, interações e controles de cor/densidade.
 const initThree = () => {
   const container = containerRef.value
   if (!container) return
@@ -108,6 +111,7 @@ const initThree = () => {
     const TEXTURA_URL = 'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg';
     const TEXTURA_FALLBACK = 'https://threejs.org/examples/textures/planets/earth_day_2048x1024.jpg';
     
+    // Carrega a textura de superfície usada para colorir os pontos do globo.
     function carregarTexturaSatelite() {
       return new Promise((resolve, reject) => {
         const textureLoader = new THREE.TextureLoader();
@@ -141,6 +145,7 @@ const initThree = () => {
       });
     }
     
+    // Gera pontos esféricos e obtém a cor de cada um a partir da textura.
     function gerarGeometriaComTexturaSatelite(qtd, texture) {
       const posicoes = [];
       const cores = [];
@@ -162,6 +167,7 @@ const initThree = () => {
       const imgData = ctx.getImageData(0, 0, imgWidth, imgHeight);
       const dados = imgData.data;
       
+      // Lê no canvas a cor da textura correspondente às coordenadas UV.
       function obterCorPorUV(u, v) {
         let texX = Math.floor(u * (imgWidth - 1));
         let texY = Math.floor(v * (imgHeight - 1));
@@ -229,6 +235,7 @@ const initThree = () => {
       return geometry;
     }
     
+    // Substitui as cores texturizadas pela cor sólida escolhida pelo usuário.
     function aplicarCorSolida(corHex) {
       if (!pontosGloboMesh) return;
       const cor = new THREE.Color(corHex);
@@ -245,6 +252,7 @@ const initThree = () => {
       pontosGloboMesh.material.needsUpdate = true;
     }
     
+    // Restaura as cores guardadas da textura e sai do modo de cor sólida.
     function restaurarCoresOriginais() {
       if (!pontosGloboMesh || !coresOriginaisArray) return;
       const geometry = pontosGloboMesh.geometry;
@@ -255,6 +263,7 @@ const initThree = () => {
       pontosGloboMesh.material.needsUpdate = true;
     }
     
+    // Reconstrói a geometria para refletir a nova quantidade de pontos.
     async function regenerarGlobo(novaQuantidade) {
       if (!texturaCarregada || !texturaSatelite) {
         console.warn('Textura ainda não carregada, aguarde...');
@@ -294,6 +303,7 @@ const initThree = () => {
       if (pontoCountSpan) pontoCountSpan.innerText = (novaQuantidade / 1000).toFixed(1) + 'k';
     }
     
+    // Carrega recursos iniciais e cria o globo na primeira montagem.
     async function inicializarGlobo() {
       try {
         await carregarTexturaSatelite();
@@ -411,6 +421,7 @@ const initThree = () => {
       });
     }
     
+    // Converte arrasto do mouse em rotação-alvo do globo.
     const onMouseMove = (e) => {
       if (!isDragging) return;
       const deltaX = e.clientX - lastMouseX;
@@ -425,6 +436,7 @@ const initThree = () => {
       lastMouseY = e.clientY;
     };
     
+    // Converte movimento de toque em rotação-alvo do globo.
     const onTouchMove = (e) => {
       if (isDragging && e.touches.length) {
         const deltaX = e.touches[0].clientX - lastMouseX;
@@ -439,6 +451,7 @@ const initThree = () => {
       }
     };
     
+    // Finaliza o arrasto iniciado com mouse.
     const onMouseUp = () => {
       if (isDragging) {
         isDragging = false;
@@ -447,6 +460,7 @@ const initThree = () => {
       }
     };
     
+    // Finaliza o arrasto iniciado com toque.
     const onTouchEnd = () => {
       if (isDragging) {
         isDragging = false;
@@ -479,6 +493,7 @@ const initThree = () => {
       colorDisplay.style.background = corSeletorInput.value;
     }
 
+    // Interpola rotação, aplica giro automático, renderiza e agenda o frame seguinte.
     function animate() {
       animationId = requestAnimationFrame(animate)
 
@@ -515,6 +530,7 @@ const initThree = () => {
 
     animate()
     
+    // Atualiza câmera e renderer para ocupar as novas dimensões do contêiner.
     const handleResize = () => {
       if (!container) return
       const newRect = container.getBoundingClientRect()
@@ -556,12 +572,14 @@ const initThree = () => {
   })
 }
 
+// Inicializa o globo depois que seu contêiner está disponível no DOM.
 onMounted(() => {
   setTimeout(() => {
     initThree()
   }, 100)
 })
 
+// Cancela o loop e executa as limpezas registradas durante a inicialização.
 onBeforeUnmount(() => {
   if (animationId) cancelAnimationFrame(animationId)
 

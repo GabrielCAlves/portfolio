@@ -1,3 +1,4 @@
+<!-- Seção de jogos: combina dados do projeto, links e mídia em cada cartão. -->
 <template>
   <section class="section">
     <h2 class="section-title" :key="forceUpdate">{{ $t('games') }}</h2>
@@ -102,6 +103,7 @@
             </ul>
           </div>
           <div class="project-media">
+            <!-- O pai entrega mídia e orientação; o carrossel mantém seu índice local. -->
             <MediaCarousel 
               :media="project.media" 
               section="games" 
@@ -128,6 +130,7 @@ const isMobile = ref(window.innerWidth <= 968)
 
 const projectRefs = ref([])
 
+// Guarda cada elemento de projeto para acesso por índice e atribui id ao cartão.
 const setProjectRef = (el, index) => {
   if (el) {
     projectRefs.value[index] = el
@@ -139,6 +142,7 @@ const setProjectRef = (el, index) => {
 
 const projects = ref([])
 
+// Escolhe o layout do carrossel conforme o breakpoint atual; project não é usado.
 const getCarouselVertical = (project) => {
   if (isMobile.value) {
     return false
@@ -147,6 +151,7 @@ const getCarouselVertical = (project) => {
   }
 }
 
+// Normaliza plataformas vindas do Firestore ou de texto estático para um array.
 const getPlatformList = (platformData) => {
   if (!platformData) return ['PC (Windows)']
 
@@ -164,6 +169,7 @@ const getPlatformList = (platformData) => {
   return ['PC (Windows)']
 }
 
+// Converte responsabilidades em lista para o template renderizar cada item.
 const getResponsibilitiesList = (responsibilitiesText) => {
   if (!responsibilitiesText) return []
   
@@ -183,6 +189,7 @@ const getResponsibilitiesList = (responsibilitiesText) => {
   return [responsibilitiesText]
 }
 
+// Escolhe o ícone associado ao primeiro tipo de link disponível no projeto.
 const getLinkIcon = (project) => {
   if (project.projectUrl) {
     if (project.projectUrl.includes('itch.io')) {
@@ -199,6 +206,7 @@ const getLinkIcon = (project) => {
   return ''
 }
 
+// Escolhe a legenda traduzida correspondente ao link que será aberto.
 const getLinkLabel = (project) => {
   if (project.projectUrl) {
     return $t('playlink') || 'Link'
@@ -212,12 +220,14 @@ const getLinkLabel = (project) => {
   return $t('playlink')
 }
 
+// Abre um endereço válido em nova aba com isolamento de contexto.
 const openUrl = (url) => {
   if (url) {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 }
 
+// Abre o primeiro destino existente na ordem projeto, download e GitHub.
 const openProjectLink = (project) => {
   if (project.projectUrl) {
     openUrl(project.projectUrl)
@@ -228,10 +238,12 @@ const openProjectLink = (project) => {
   }
 }
 
+// Resolve uma tecnologia para a URL de sua logo no catálogo Cloudinary.
 const getTechLogo = (techName) => {
   return cloudinaryUrls.technologyLogos[techName] || ''
 }
 
+// Exibe o nome da tecnologia quando não foi possível carregar sua imagem.
 const handleImageError = (event) => {
   const parent = event.target.parentElement
   if (parent) {
@@ -242,14 +254,17 @@ const handleImageError = (event) => {
   }
 }
 
+// Atualiza a flag responsiva a partir da largura atual da janela.
 const updateMobileState = () => {
   isMobile.value = window.innerWidth <= 968
 }
 
+// Adapta o evento resize do navegador para atualizar o breakpoint local.
 const handleResize = () => {
   updateMobileState()
 }
 
+// Preenche a lista local de jogos com textos traduzidos e mídia Cloudinary.
 const loadStaticProjects = () => {
   projects.value = [
     {
@@ -354,6 +369,7 @@ const loadStaticProjects = () => {
   ]
 }
 
+// Lê a coleção games, associa mídia Cloudinary e usa dados estáticos se houver erro.
 const loadProjects = async () => {
   try {
     const querySnapshot = await getDocs(collection(db, 'games'))
@@ -382,20 +398,24 @@ const loadProjects = async () => {
   }
 }
 
+// Recria dados estáticos para que os textos dos projetos reflitam o novo idioma.
 watch(currentLanguage, () => {
   loadStaticProjects()
 })
 
+// Gancho reservado para reagir à mudança de layout; atualmente não executa ações.
 watch(isMobile, (newValue) => {
   // Forçar atualização dos componentes MediaCarousel quando o tamanho da tela mudar
 })
 
+// Carrega os projetos e começa a observar o breakpoint enquanto a seção existe.
 onMounted(() => {
   loadProjects()
   updateMobileState()
   window.addEventListener('resize', handleResize)
 })
 
+// Remove o listener de resize ao desmontar a seção.
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
 })

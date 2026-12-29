@@ -1,5 +1,7 @@
+<!-- Página agregadora: coordena o hero, navegação, seções e fundos visuais. -->
 <template>
   <div class="homePage">
+    <!-- A navegação recebe currentSection como prop e devolve cliques por evento. -->
     <NavigationBar
       class="navigationbar"
       :active-section="currentSection"
@@ -72,6 +74,7 @@
       <div class="sections-container">
         <!-- About Section -->
         <div class="section-content" :class="{ active: currentSection === 0 }">
+          <!-- Fundos são montados somente quando a seção correspondente está ativa. -->
           <CompassFieldFlow v-if="currentSection === 0" />
           <AboutSection />
         </div>
@@ -202,17 +205,20 @@ const carouselImages = ref([
 const cardBasePositions = [0, 51.43, 102.86, 154.29, 205.71, 257.14, 308.6];
 
 // POSIÇÃO 3D DO CARD
+// Retorna o ângulo fixo que distribui cada card ao redor do carrossel 3D.
 const getCardPosition = (index) => {
   return cardBasePositions[index];
 };
 
 // ÂNGULO GLOBAL DO CARD EM RELAÇÃO AO OBSERVADOR
+// Soma a posição do card à rotação atual e normaliza o resultado para 0–359°.
 const getGlobalAngle = (index) => {
   const globalAngle = (cardBasePositions[index] + currentRotation.value) % 360;
   return globalAngle < 0 ? globalAngle + 360 : globalAngle;
 };
 
 // VERIFICAR SE ITEM ESTÁ NA FRENTE
+// Indica se o card está na faixa frontal, usada para aplicar o destaque visual.
 const isItemInFront = (index) => {
   const globalAngle = getGlobalAngle(index);
   const frontThreshold = 90;
@@ -220,6 +226,7 @@ const isItemInFront = (index) => {
 };
 
 // ANIMAÇÃO
+// Atualiza a rotação com base no tempo entre frames e agenda o próximo frame.
 const animateRotation = (timestamp) => {
   if (!lastTimestamp.value) {
     lastTimestamp.value = timestamp;
@@ -241,16 +248,19 @@ const animateRotation = (timestamp) => {
 };
 
 // Controles de rotação
+// Pausa o giro automático sem encerrar o ciclo de requestAnimationFrame.
 const pauseRotation = () => {
   isRotationPaused.value = true;
 };
 
+// Permite que animateRotation volte a alterar o ângulo do carrossel.
 const resumeRotation = () => {
   isRotationPaused.value = false;
 };
 
 const MANUAL_ROTATION_ANGLE = 60;
 
+// Aplica o giro pedido pelos botões e retoma a rotação automática após a pausa.
 const rotateManual = (angleChange) => {
   currentRotation.value = (currentRotation.value + angleChange) % 360;
   if (currentRotation.value < 0) currentRotation.value += 360;
@@ -271,6 +281,7 @@ const carouselToProjectMap = {
   6: "4Kingdoms", // Card 7 -> 4Kingdoms
 };
 
+// Mapeia o card clicado para o projeto de jogos, muda de seção e solicita rolagem.
 const setActiveImage = (index) => {
   pauseRotation();
 
@@ -291,6 +302,7 @@ const setActiveImage = (index) => {
   }, 3000);
 };
 
+// Aguarda a seção e o DOM, localiza o título, rola até o cartão e o destaca.
 const scrollToProjectByTitle = async (projectTitle) => {
   // Aguardar a seção ser renderizada
   await new Promise((resolve) => setTimeout(resolve, 500));
@@ -360,6 +372,7 @@ const scrollToProjectByTitle = async (projectTitle) => {
   findAndScroll();
 };
 
+// Centraliza a navegação: atualiza a seção ativa e rola até o conteúdo dela.
 const changeSection = (index) => {
   currentSection.value = index;
 
@@ -380,14 +393,17 @@ const changeSection = (index) => {
   }, 50);
 };
 
+// Avança uma seção, retornando à primeira depois da última.
 const nextSection = () => {
   currentSection.value = (currentSection.value + 1) % 6;
 };
 
+// Volta uma seção, retornando à última quando a atual é a primeira.
 const prevSection = () => {
   currentSection.value = (currentSection.value - 1 + 6) % 6;
 };
 
+// Converte as setas do teclado em navegação entre as seções.
 const handleKeydown = (event) => {
   if (event.key === "ArrowLeft") {
     prevSection();
@@ -396,10 +412,12 @@ const handleKeydown = (event) => {
   }
 };
 
+// Trata eventos globais change-section lendo o índice em event.detail.
 const handleSectionChange = (event) => {
   currentSection.value = event.detail.sectionIndex;
 };
 
+// Inicia o carrossel e conecta atalhos globais enquanto a página está montada.
 onMounted(() => {
   animationId.value = requestAnimationFrame(animateRotation);
 
@@ -407,6 +425,7 @@ onMounted(() => {
   window.addEventListener("change-section", handleSectionChange);
 });
 
+// Interrompe a animação e remove listeners para não deixar efeitos órfãos.
 onUnmounted(() => {
   if (animationId.value) {
     cancelAnimationFrame(animationId.value);
@@ -416,6 +435,7 @@ onUnmounted(() => {
   window.removeEventListener("change-section", handleSectionChange);
 });
 
+// Escala a imagem central do hero proporcionalmente ao viewport sem deformá-la.
 const updatePersonScale = () => {
   const centerPerson = document.querySelector(".center-person-3d");
 
@@ -438,11 +458,13 @@ const updatePersonScale = () => {
   centerPerson.style.setProperty("--person-scale", scale);
 };
 
+// Aplica a escala inicial e acompanha redimensionamentos da janela.
 onMounted(() => {
   window.addEventListener("resize", updatePersonScale);
   updatePersonScale(); // Chamada inicial
 });
 
+// Remove o listener de resize ao desmontar a página.
 onUnmounted(() => {
   window.removeEventListener("resize", updatePersonScale);
 });

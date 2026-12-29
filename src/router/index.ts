@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
 import HomePage from '../views/Home.vue'
 
+// Rotas da aplicação; atualmente a página inicial é a única rota ativa.
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
@@ -17,6 +18,7 @@ const routes: Array<RouteRecordRaw> = [
   // }
 ]
 
+// Usa o histórico de URL do navegador e associa os caminhos definidos acima.
 const router = createRouter({
   history: createWebHistory(/*process.env.BASE_URL*/),
   routes

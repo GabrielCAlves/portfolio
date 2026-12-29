@@ -1,3 +1,4 @@
+<!-- Apresenta perfil, currículos, habilidades e experiências profissionais. -->
 <template>
   <section class="section">
     <h2 class="section-title" :key="forceUpdate">{{ $t("aboutMe") }}</h2>
@@ -891,6 +892,7 @@ const academicPaperUrl = ref(
   "https://sol.sbc.org.br/index.php/sbgames/article/view/37500",
 );
 
+// Localiza a lista de experiências e rola até ela, compensando a navegação fixa.
 const scrollToExperience = () => {
   const experienceSection = document.querySelector(".experience-section");
   if (experienceSection) {
@@ -904,6 +906,7 @@ const scrollToExperience = () => {
   }
 };
 
+// Metadados das experiências; textos são chaves traduzidas no template.
 const professionalExperiences = ref([
   {
     roleKey: "experience.npi.role",
@@ -970,10 +973,12 @@ const professionalExperiences = ref([
   },
 ]);
 
+// Resolve o nome da tecnologia para sua imagem no catálogo Cloudinary.
 const getTechLogo = (techName) => {
   return cloudinaryUrls.technologyLogos[techName] || "";
 };
 
+// Mantém o nome da tecnologia visível quando o arquivo da logo falha.
 const handleImageError = (event) => {
   const parent = event.target.parentElement;
   if (parent) {
@@ -984,11 +989,13 @@ const handleImageError = (event) => {
   }
 };
 
+// Atualiza o idioma global e sincroniza o ref usado para marcar a bandeira ativa.
 const changeLanguage = (language) => {
   translationService.setLanguage(language);
   currentLanguage.value = language;
 };
 
+// Seleciona o PDF do idioma, dispara o download pelo navegador e remove o link temporário.
 const downloadCV = (language) => {
   const cvUrls = {
     en: "/cv-english.pdf",
@@ -1009,6 +1016,7 @@ const downloadCV = (language) => {
   document.body.removeChild(link);
 };
 
+// Copia URLs de perfil e bandeiras do catálogo para refs consumidos pelo template.
 const loadImages = () => {
   try {
     profileImage.value = cloudinaryUrls.profile || "";
@@ -1022,15 +1030,18 @@ const loadImages = () => {
   }
 };
 
+// Sincroniza o idioma local quando outro consumidor emite languageChanged.
 const handleLanguageChange = (event) => {
   currentLanguage.value = event.detail;
 };
 
+// Carrega imagens e registra a escuta de idioma durante a vida do componente.
 onMounted(() => {
   loadImages();
   window.addEventListener("languageChanged", handleLanguageChange);
 });
 
+// Remove a escuta global ao desmontar o componente.
 onUnmounted(() => {
   window.removeEventListener("languageChanged", handleLanguageChange);
 });

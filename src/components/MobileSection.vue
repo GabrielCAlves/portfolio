@@ -1,3 +1,4 @@
+<!-- Seção de aplicativos mobile; controla visibilidade e apresenta mídia por projeto. -->
 <template>
   <section class="section mobile-section" :class="{ 'content-hidden': !showContent, 'no-interaction': !showContent }">
     <div class="toggle-button-container">
@@ -75,6 +76,7 @@
             </ul>
           </div>
           <div class="project-media">
+            <!-- As URLs vêm do projeto; controles e modal são estado interno do filho. -->
             <MediaCarousel 
               :media="project.media" 
               section="mobile-section"
@@ -99,6 +101,7 @@ const { $t, forceUpdate, currentLanguage } = useTranslations()
 const projects = ref([])
 const showContent = ref(true)
 
+// Alterna o conteúdo e emite resize após a atualização para recalcular layouts filhos.
 const toggleContent = async () => {
   showContent.value = !showContent.value
   
@@ -114,6 +117,7 @@ const toggleContent = async () => {
   }, 150)
 }
 
+// Cria os projetos mobile locais, com textos traduzidos e URLs Cloudinary.
 const loadStaticProjects = () => {
   projects.value = [
     {
@@ -158,6 +162,7 @@ const loadStaticProjects = () => {
   ]
 }
 
+// Normaliza funções/atribuições para itens renderizáveis pelo template.
 const getRolesList = (rolesText) => {
   if (!rolesText) return []
   
@@ -177,6 +182,7 @@ const getRolesList = (rolesText) => {
   return [rolesText]
 }
 
+// Converte responsabilidades em lista sem descartar valores já em formato array.
 const getResponsibilitiesList = (responsibilitiesText) => {
   if (!responsibilitiesText) return []
   
@@ -196,10 +202,12 @@ const getResponsibilitiesList = (responsibilitiesText) => {
   return [responsibilitiesText]
 }
 
+// Resolve o nome da tecnologia para sua imagem no catálogo Cloudinary.
 const getTechLogo = (techName) => {
   return cloudinaryUrls.technologyLogos[techName] || ''
 }
 
+// Mantém o nome da tecnologia visível quando o arquivo da logo falha.
 const handleImageError = (event) => {
   const parent = event.target.parentElement
   if (parent) {
@@ -210,6 +218,7 @@ const handleImageError = (event) => {
   }
 }
 
+// Consulta mobile-projects, associa mídia Cloudinary e usa fallback estático em erro.
 const loadProjects = async () => {
   try {
     const querySnapshot = await getDocs(collection(db, 'mobile-projects'))
@@ -235,16 +244,19 @@ const loadProjects = async () => {
   }
 }
 
+// Abre o repositório em outra aba quando há URL disponível.
 const openGithub = (url) => {
   if (url) {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 }
 
+// Atualiza textos da lista estática depois da troca de idioma.
 watch(currentLanguage, () => {
   loadStaticProjects()
 })
 
+// Carrega os projetos ao montar a seção.
 onMounted(() => {
   loadProjects()
 })

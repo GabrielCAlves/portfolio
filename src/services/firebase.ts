@@ -19,8 +19,10 @@ const firebaseConfig = {
   measurementId: "G-DS3QEMRV7H"
 };
 
-// Initialize Firebase
+// Inicializa o app Firebase uma vez para os serviços compartilhados abaixo.
 const app = initializeApp(firebaseConfig);
+// Firestore alimenta as listas de projetos; auth e storage ficam exportados
+// para recursos que precisem deles, embora as seções atuais não os usem.
 export const db = getFirestore(app)
 export const auth = getAuth(app)
 export const storage = getStorage(app)

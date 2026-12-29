@@ -1,3 +1,4 @@
+<!-- Lista repositórios definidos localmente e abre cada destino no GitHub. -->
 <template>
   <section class="section">
     <h2 class="section-title" :key="forceUpdate">{{ $t('projects') }}</h2>
@@ -50,12 +51,14 @@ import { useTranslations } from '@/composables/useTranslations'
 
 const { $t, forceUpdate } = useTranslations()
 
+// Abre uma URL válida em nova aba isolando a página atual da aba externa.
 const openUrl = (url) => {
   if (url) {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 }
 
+// Dados locais usados pelo v-for; descriptionKey permite traduzir a descrição.
 const repositories = ref([
   {
     id: 1,

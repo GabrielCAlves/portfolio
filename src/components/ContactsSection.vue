@@ -1,3 +1,4 @@
+<!-- Grade de contatos; cada item fornece plataforma, destino e ícone. -->
 <template>
   <section class="section">
     <h2 class="section-title" :key="forceUpdate">{{ $t('contacts') }}</h2>
@@ -28,6 +29,7 @@ import itchioIcon from '@/assets/images/itch.io-logo.svg'
 
 const { $t, forceUpdate } = useTranslations()
 
+// Links sociais locais consumidos diretamente pelo v-for do template.
 const contacts = [
   { platform: 'LinkedIn', url: 'https://linkedin.com/in/gabrielcavalcantialves', icon: linkedinIcon },
   { platform: 'GitHub', url: 'https://github.com/GabrielCAlves', icon: githubIcon },

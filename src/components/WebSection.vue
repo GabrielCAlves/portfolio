@@ -1,3 +1,4 @@
+<!-- Seção de projetos web com dados, tecnologias, responsabilidades e mídia. -->
 <template>
   <section class="section">
     <h2 class="section-title" :key="forceUpdate">{{ $t('web') }}</h2>
@@ -68,6 +69,7 @@
             </ul>
           </div>
           <div class="project-media">
+            <!-- Cada projeto fornece suas URLs; section e vertical controlam o visual. -->
             <MediaCarousel 
               :media="project.media" 
               section="web-section" 
@@ -91,6 +93,7 @@ const { $t, forceUpdate, currentLanguage } = useTranslations()
 
 const projects = ref([])
 
+// Monta projetos locais traduzidos e associa a mídia correspondente do Cloudinary.
 const loadStaticProjects = () => {
   projects.value = [
     {
@@ -122,6 +125,7 @@ const loadStaticProjects = () => {
   ]
 }
 
+// Normaliza funções/atribuições para uma lista, aceitando arrays e texto separado.
 const getRolesList = (rolesText) => {
   if (!rolesText) return []
   
@@ -141,6 +145,7 @@ const getRolesList = (rolesText) => {
   return [rolesText]
 }
 
+// Converte responsabilidades para itens individuais exibidos pelo template.
 const getResponsibilitiesList = (responsibilitiesText) => {
   if (!responsibilitiesText) return []
   
@@ -160,10 +165,12 @@ const getResponsibilitiesList = (responsibilitiesText) => {
   return [responsibilitiesText]
 }
 
+// Busca a URL da logo pelo nome da tecnologia.
 const getTechLogo = (techName) => {
   return cloudinaryUrls.technologyLogos[techName] || ''
 }
 
+// Revela o rótulo textual da tecnologia quando a imagem não carrega.
 const handleImageError = (event) => {
   const parent = event.target.parentElement
   if (parent) {
@@ -174,6 +181,7 @@ const handleImageError = (event) => {
   }
 }
 
+// Consulta web-projects, combina documentos com mídia Cloudinary e usa fallback estático em erro.
 const loadProjects = async () => {
   try {
     const querySnapshot = await getDocs(collection(db, 'web-projects'))
@@ -199,16 +207,19 @@ const loadProjects = async () => {
   }
 }
 
+// Abre o repositório em nova aba apenas quando o endereço foi informado.
 const openGithub = (url) => {
   if (url) {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 }
 
+// Recria os dados estáticos traduzidos quando o idioma global muda.
 watch(currentLanguage, () => {
   loadStaticProjects()
 })
 
+// Inicia a consulta de projetos quando a seção é montada.
 onMounted(() => {
   loadProjects()
 })

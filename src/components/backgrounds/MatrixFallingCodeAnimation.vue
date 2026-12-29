@@ -1,3 +1,4 @@
+<!-- Fundo da seção Web: caracteres verdes caem em colunas num canvas. -->
 <template>
   <canvas ref="canvasRef" class="matrix-canvas"></canvas>
 </template>
@@ -15,6 +16,7 @@ const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 const lettersArray = letters.split("")
 const fontSize = 18
 
+// Ajusta o canvas e recalcula a quantidade de colunas conforme sua largura.
 const updateCanvasSize = () => {
   const canvas = canvasRef.value
   const parent = canvas?.parentElement
@@ -30,6 +32,7 @@ const updateCanvasSize = () => {
   drops = Array(columns).fill(0)
 }
 
+// Desenha caracteres aleatórios com rastro translúcido e agenda o próximo frame.
 const draw = () => {
   if (!ctx) return
   ctx.fillStyle = "rgba(0,0,0,0.05)"
@@ -54,10 +57,12 @@ const draw = () => {
   animationId = requestAnimationFrame(draw)
 }
 
+// Recalcula canvas e colunas quando a janela muda de tamanho.
 const handleResize = () => {
   updateCanvasSize()
 }
 
+// Configura o canvas e observador antes de iniciar os desenhos.
 onMounted(() => {
   nextTick(() => {
     const canvas = canvasRef.value
@@ -71,6 +76,7 @@ onMounted(() => {
     window.addEventListener('resize', handleResize)
     draw()
     
+    // Cancela o loop e libera observador e listener no fim do ciclo de vida.
     onBeforeUnmount(() => {
       if (animationId) cancelAnimationFrame(animationId)
       resizeObserver.disconnect()

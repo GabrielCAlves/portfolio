@@ -1,3 +1,4 @@
+<!-- Carrossel reutilizável: recebe mídia por props e mantém navegação/modal local. -->
 <template>
   <div class="rotating-card-carousel" :class="{ 'vertical-carousel': vertical }">
     <div class="carousel-scene">
@@ -95,6 +96,7 @@
 <script setup>
 import { ref, onUnmounted } from 'vue'
 
+// A seção-pai fornece conteúdo, contexto de estilo e orientação do carrossel.
 const props = defineProps({
   media: {
     type: Array,
@@ -117,6 +119,7 @@ const selectedMedia = ref('')
 
 let globalModalOpen = false
 
+// Abre a mídia selecionada em modal e bloqueia a rolagem da página.
 const openModal = (index) => {
   if (globalModalOpen) return
   
@@ -127,35 +130,42 @@ const openModal = (index) => {
   document.body.style.overflow = 'hidden'
 }
 
+// Fecha o modal e restaura a rolagem global.
 const closeModal = () => {
   globalModalOpen = false
   isModalOpen.value = false
   document.body.style.overflow = ''
 }
 
+// Avança a mídia ampliada, voltando ao início ao alcançar o final.
 const nextMediaModal = () => {
   modalCurrentIndex.value = (modalCurrentIndex.value + 1) % props.media.length
   selectedMedia.value = getCleanEmbedUrl(props.media[modalCurrentIndex.value])
 }
 
+// Volta a mídia ampliada, indo ao final quando o índice está no início.
 const prevMediaModal = () => {
   modalCurrentIndex.value = (modalCurrentIndex.value - 1 + props.media.length) % props.media.length
   selectedMedia.value = getCleanEmbedUrl(props.media[modalCurrentIndex.value])
 }
 
+// Fecha o modal ao pressionar Escape.
 const handleKeydown = (event) => {
   if (event.key === 'Escape' && isModalOpen.value) {
     closeModal()
   }
 }
 
+// O listener global permite fechar o modal sem foco em um botão específico.
 window.addEventListener('keydown', handleKeydown)
 
+// Evita listener órfão e garante que o documento não fique com scroll bloqueado.
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
   document.body.style.overflow = ''
 })
 
+// Calcula a posição circular de cada mídia em relação ao slide atual.
 const getCardPosition = (index) => {
   const total = props.media.length
   const diff = (index - currentIndex.value + total) % total
@@ -169,10 +179,12 @@ const getCardPosition = (index) => {
   return null
 }
 
+// Reconhece arquivos de imagem pelas extensões aceitas pelo carrossel.
 const isImage = (url) => {
   return /\.(jpg|jpeg|png|gif|webp)$/i.test(url)
 }
 
+// Identifica URLs que devem ser renderizadas como player incorporado.
 const isEmbed = (url) => {
   const cleanUrl = url.split('?')[0]
   return cleanUrl.includes('player.vimeo.com/video/') || 
@@ -180,6 +192,7 @@ const isEmbed = (url) => {
          cleanUrl.includes('youtu.be/')
 }
 
+// Remove parâmetros extras do Vimeo; preserva outras URLs de embed.
 const getCleanEmbedUrl = (url) => {
   if (url.includes('player.vimeo.com/video/')) {
     const videoId = url.split('/video/')[1]?.split('?')[0]
@@ -188,14 +201,17 @@ const getCleanEmbedUrl = (url) => {
   return url
 }
 
+// Avança o slide visível em ciclo.
 const nextMedia = () => {
   currentIndex.value = (currentIndex.value + 1) % props.media.length
 }
 
+// Retrocede o slide visível em ciclo.
 const prevMedia = () => {
   currentIndex.value = (currentIndex.value - 1 + props.media.length) % props.media.length
 }
 
+// Seleciona o índice indicado por um botão de paginação.
 const goToSlide = (index) => {
   currentIndex.value = index
 }

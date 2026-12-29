@@ -1,3 +1,4 @@
+<!-- Fundo da seção Projetos que mantém brasas animadas dentro do contêiner. -->
 <template>
   <div class="embers-container">
     <div v-for="ember in embers" 
@@ -17,6 +18,7 @@ let nextId = 0
 let animationFrameId = null
 let isActive = true
 
+// Cria uma brasa com id e valores aleatórios usados pelos estilos CSS.
 const createEmber = () => {
   const size = Math.random() * 8 + 8
   const duration = Math.random() * 30 + 5
@@ -36,6 +38,7 @@ const createEmber = () => {
   embers.value.push(ember)
 }
 
+// Remove a brasa que terminou a animação e repõe outra enquanto ativo.
 const removeEmber = (id) => {
   const index = embers.value.findIndex(e => e.id === id)
   if (index !== -1) {
@@ -46,6 +49,7 @@ const removeEmber = (id) => {
   }
 }
 
+// Mantém a quantidade-alvo de brasas sem continuar o ciclo quando inativo.
 const maintainEmberCount = () => {
   if (!isActive) return
   
@@ -62,6 +66,7 @@ const maintainEmberCount = () => {
   animationFrameId = requestAnimationFrame(maintainEmberCount)
 }
 
+// Pausa visualmente fora da tela e repõe partículas quando o fundo reaparece.
 const setupVisibilityObserver = () => {
   const container = document.querySelector('.embers-container')
   if (!container) return
@@ -87,6 +92,7 @@ const setupVisibilityObserver = () => {
   return observer
 }
 
+// Cria partículas iniciais, inicia manutenção e observa visibilidade/tamanho.
 onMounted(() => {
   for (let i = 0; i < 40; i++) {
     createEmber()
@@ -101,6 +107,7 @@ onMounted(() => {
     if (container) {
       const parent = container.parentElement
       if (parent) {
+        // Ajusta a posição e as dimensões do fundo conforme o elemento pai.
         const updateSize = () => {
           const rect = parent.getBoundingClientRect()
           container.style.position = 'absolute'
@@ -115,6 +122,7 @@ onMounted(() => {
         const resizeObserver = new ResizeObserver(updateSize)
         resizeObserver.observe(parent)
         
+        // Desconecta o observador de tamanho antes de liberar o componente.
         onBeforeUnmount(() => {
           resizeObserver.disconnect()
         })
@@ -122,6 +130,7 @@ onMounted(() => {
     }
   })
   
+  // Para a manutenção e desconecta observadores ao desmontar a seção.
   onBeforeUnmount(() => {
     isActive = false
     if (animationFrameId) {

@@ -1,3 +1,4 @@
+<!-- Fundo de canvas da seção Sobre: setas apontam para o ponteiro. -->
 <template>
   <canvas ref="canvasRef" class="compass-field-canvas"></canvas>
 </template>
@@ -12,6 +13,7 @@ let w = 0, h = 0
 let mouse = { x: -999, y: -999 }
 const spacing = 30
 
+// Ajusta a resolução interna do canvas ao tamanho atual do contêiner pai.
 const updateCanvasSize = () => {
   const canvas = canvasRef.value
   const parent = canvas?.parentElement
@@ -24,6 +26,7 @@ const updateCanvasSize = () => {
   canvas.height = h
 }
 
+// Desenha uma seta na coordenada recebida, rotacionada pelo ângulo calculado.
 const drawArrow = (x, y, angle) => {
   if (!ctx) return
   ctx.save()
@@ -39,6 +42,7 @@ const drawArrow = (x, y, angle) => {
   ctx.restore()
 }
 
+// Redesenha a grade direcionada ao mouse e agenda o frame seguinte.
 const animate = () => {
   if (!ctx || !canvasRef.value) return
   ctx.clearRect(0, 0, w, h)
@@ -57,6 +61,7 @@ const animate = () => {
   animationId = requestAnimationFrame(animate)
 }
 
+// Converte o mouse para coordenadas do canvas apenas enquanto está sobre o pai.
 const handleMouseMove = (e) => {
   const canvas = canvasRef.value
   if (!canvas) return
@@ -75,10 +80,12 @@ const handleMouseMove = (e) => {
   }
 }
 
+// Atualiza dimensões quando a janela muda de tamanho.
 const handleResize = () => {
   updateCanvasSize()
 }
 
+// Após o DOM existir, configura contexto, observador, listeners e animação.
 onMounted(() => {
   nextTick(() => {
     const canvas = canvasRef.value
@@ -93,6 +100,7 @@ onMounted(() => {
     window.addEventListener('resize', handleResize)
     animate()
     
+    // Cancela o frame e libera todos os recursos registrados neste componente.
     onBeforeUnmount(() => {
       if (animationId) cancelAnimationFrame(animationId)
       resizeObserver.disconnect()

@@ -1,5 +1,10 @@
 # gabrielcavalcantialves
 
+## Guia da arquitetura e do fluxo de dados
+
+Veja [docs/GUIA-TECNICO.md](docs/GUIA-TECNICO.md) para a descrição dos
+componentes ativos, funções e comunicação de dados entre componentes.
+
 ## Project setup
 ```
 yarn install

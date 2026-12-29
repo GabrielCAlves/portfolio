@@ -1,3 +1,4 @@
+<!-- Rodapé com atalhos sociais e texto de copyright traduzido. -->
 <template>
   <footer class="footer">
     <div class="footer-content">
@@ -28,6 +29,7 @@ import itchioIcon from '@/assets/images/itch.io-logo.svg'
 
 const { $t, forceUpdate } = useTranslations()
 
+// Repete os destinos sociais no rodapé, sem depender de estado de outra seção.
 const contacts = [
   { platform: 'GitHub', url: 'https://github.com/GabrielCAlves', icon: githubIcon },
   { platform: 'LinkedIn', url: 'https://linkedin.com/in/gabrielcavalcantialves', icon: linkedinIcon },

@@ -1,4 +1,5 @@
-// URLs DIRETAS copiadas do Cloudinary Console
+// Catálogo central de URLs: seções e carrosséis reutilizam estes recursos
+// estáticos sem precisar armazenar os endereços em cada template.
 export const cloudinaryUrls = {
   // ========== ABOUT SECTION ==========
   profile:

@@ -1,3 +1,4 @@
+<!-- Barra filha de Home: recebe o índice ativo e devolve cliques por evento. -->
 <template>
   <nav class="navbar">
     <div class="nav-background"></div>
@@ -35,6 +36,7 @@ const sections = [
   { id: 'contacts' }
 ]
 
+// Converte o id estável da seção em chave e retorna o título localizado.
 const getSectionTitle = (sectionId) => {
   const titleMap = {
     'about': 'about',
@@ -49,6 +51,7 @@ const getSectionTitle = (sectionId) => {
   return $t(translationKey)
 }
 
+// activeSection vem do pai para que a barra reflita a única fonte de estado.
 defineProps({
   activeSection: {
     type: Number,
@@ -56,6 +59,7 @@ defineProps({
   }
 })
 
+// O clique informa ao pai qual índice foi selecionado; o estado permanece em Home.
 defineEmits(['sectionChange'])
 </script>
 

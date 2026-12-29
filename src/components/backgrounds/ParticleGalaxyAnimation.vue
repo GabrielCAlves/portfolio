@@ -1,3 +1,4 @@
+<!-- Fundo de canvas da seção Jogos com partículas conectadas e reativas ao mouse. -->
 <template>
   <canvas ref="canvasRef" class="galaxy-canvas"></canvas>
 </template>
@@ -14,6 +15,7 @@ let mouse = { x: null, y: null }
 const numParticles = 700
 
 class Particle {
+  // Cria posição, raio, cor e velocidade aleatórios dentro do canvas.
   constructor(width, height) {
     this.x = Math.random() * width
     this.y = Math.random() * height
@@ -23,6 +25,7 @@ class Particle {
     this.speedY = (Math.random() - 0.5) * 0.8
   }
   
+  // Move a partícula e inverte seu movimento ao atingir uma borda.
   move(bounds) {
     this.x += this.speedX
     this.y += this.speedY
@@ -32,6 +35,7 @@ class Particle {
     if (this.y > bounds.h) { this.y = bounds.h; this.speedY *= -1 }
   }
   
+  // Desenha a partícula no contexto 2D compartilhado pelo componente.
   draw() {
     if (!ctx) return
     ctx.beginPath()
@@ -41,6 +45,7 @@ class Particle {
   }
 }
 
+// Ajusta o canvas ao pai e recria partículas para os novos limites.
 const updateCanvasSize = () => {
   const canvas = canvasRef.value
   const parent = canvas?.parentElement
@@ -55,6 +60,7 @@ const updateCanvasSize = () => {
   initParticles()
 }
 
+// Liga pares próximos com linhas, formando a malha visual da galáxia.
 const connectParticles = () => {
   if (!ctx) return
   for (let i = 0; i < particles.length; i++) {
@@ -74,6 +80,7 @@ const connectParticles = () => {
   }
 }
 
+// Reinicia a coleção com a quantidade configurada de partículas.
 const initParticles = () => {
   particles = []
   for (let i = 0; i < numParticles; i++) {
@@ -81,6 +88,7 @@ const initParticles = () => {
   }
 }
 
+// Limpa, move e desenha partículas, aplica atração do ponteiro e agenda outro frame.
 const animate = () => {
   if (!ctx || !canvasRef.value) return
   ctx.clearRect(0, 0, w, h)
@@ -106,6 +114,7 @@ const animate = () => {
   animationId = requestAnimationFrame(animate)
 }
 
+// Registra posição do ponteiro relativa ao canvas quando ele está sobre a seção.
 const handleMouseMove = (e) => {
   const canvas = canvasRef.value
   if (!canvas) return
@@ -125,10 +134,12 @@ const handleMouseMove = (e) => {
   }
 }
 
+// Recalcula dimensões e partículas ao redimensionar a janela.
 const handleResize = () => {
   updateCanvasSize()
 }
 
+// Inicializa o contexto 2D, observador de tamanho, listeners e animação.
 onMounted(() => {
   nextTick(() => {
     const canvas = canvasRef.value
@@ -143,6 +154,7 @@ onMounted(() => {
     window.addEventListener('resize', handleResize)
     animate()
     
+    // Interrompe a animação e remove observers e listeners ao desmontar.
     onBeforeUnmount(() => {
       if (animationId) cancelAnimationFrame(animationId)
       resizeObserver.disconnect()
